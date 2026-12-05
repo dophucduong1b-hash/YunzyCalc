@@ -157,6 +157,10 @@
     themeMode = mode;
     const resolvedDark = mode === 'dark' || (mode === 'system' && darkMedia.matches);
     document.documentElement.setAttribute('data-theme', resolvedDark ? 'dark' : 'light');
+    const themeMeta = document.getElementById('themeColorMeta');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', resolvedDark ? '#14161B' : '#F5F6F8');
+    }
     els.themeIcon.innerHTML = THEME_ICONS[mode] || THEME_ICONS.system;
     els.themeLabel.textContent = THEME_LABELS[mode] || THEME_LABELS.system;
   }

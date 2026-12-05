@@ -109,10 +109,10 @@ body {
 }
 
 .app-shell {
-  position: relative;
+  position: fixed;
+  inset: 0;
   width: 100%;
-  height: 100vh;
-  height: 100dvh;
+  height: 100%;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -173,6 +173,9 @@ body {
 
 /* Top Bar */
 .top-bar {
+  position: relative;
+  z-index: 10;
+  margin-bottom: 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -248,21 +251,26 @@ body {
 
 /* Calculator Stage */
 .view-calc {
-  padding-bottom: calc(82px + max(env(safe-area-inset-bottom), var(--native-inset-bottom, 0px)));
+  padding-bottom: calc(76px + max(env(safe-area-inset-bottom), var(--native-inset-bottom, 0px)));
 }
 
 .calc-stage {
   flex: 1;
   min-height: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: clamp(10px, 2vh, 18px);
-  padding-top: 8px;
+  gap: clamp(10px, 1.8vh, 16px);
+  padding-top: 4px;
 }
 
 /* Display Glass Panel */
 .display-card {
+  flex: 1 1 auto;
+  min-height: 84px;
+  max-height: 168px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -278,7 +286,6 @@ body {
     var(--card-shadow);
   backdrop-filter: blur(28px) saturate(165%);
   -webkit-backdrop-filter: blur(28px) saturate(165%);
-  min-height: clamp(114px, 19vh, 176px);
   overflow: hidden;
 }
 
@@ -345,8 +352,8 @@ body {
 
 /* 5x4 Liquid Glass Circular Keypad */
 .keypad {
-  --key-size: clamp(54px, min(19.5vw, 9.5dvh), 76px);
-  --key-gap: clamp(10px, min(3vw, 1.5dvh), 14px);
+  --key-size: clamp(50px, min(19vw, 8.8vh), 72px);
+  --key-gap: clamp(8px, min(2.8vw, 1.3vh), 12px);
   display: grid;
   grid-template-columns: repeat(4, var(--key-size));
   grid-template-rows: repeat(5, var(--key-size));
@@ -710,7 +717,7 @@ body {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: calc(14px + max(env(safe-area-inset-bottom), var(--native-inset-bottom, 0px)));
+  bottom: calc(10px + max(env(safe-area-inset-bottom), var(--native-inset-bottom, 0px)));
   z-index: 40;
   display: flex;
   justify-content: center;
@@ -913,13 +920,14 @@ body {
 
 @media (max-height: 670px) {
   .display-card {
-    min-height: 96px;
+    min-height: 76px;
+    max-height: 120px;
     padding: 10px 16px;
     border-radius: 24px;
   }
   .keypad {
-    --key-size: clamp(48px, min(18.5vw, 8.8dvh), 62px);
-    --key-gap: 8px;
+    --key-size: clamp(46px, min(18vw, 8.2vh), 60px);
+    --key-gap: 7px;
   }
   .key {
     border-radius: 50%;
@@ -928,7 +936,7 @@ body {
     height: 50px;
   }
   .view-calc {
-    padding-bottom: calc(76px + max(env(safe-area-inset-bottom), var(--native-inset-bottom, 0px)));
+    padding-bottom: calc(70px + max(env(safe-area-inset-bottom), var(--native-inset-bottom, 0px)));
   }
 }
 
