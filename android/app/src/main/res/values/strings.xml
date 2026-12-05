@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">YunzyCalc</string>
+    <string name="title_activity_main">YunzyCalc</string>
+    <string name="package_name">com.yunzy.calc</string>
+    <string name="custom_url_scheme">com.yunzy.calc</string>
+</resources>

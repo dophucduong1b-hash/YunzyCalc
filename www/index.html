@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>YunzyCalc</title>
+  <meta name="description" content="YunzyCalc - Máy tính cá nhân lưu lịch sử ngoại tuyến với giao diện Liquid Glass">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- iOS PWA -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="YunzyCalc">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+
+  <!-- Theme colors -->
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ECEEF2">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0C0F">
+
+  <!-- Manifest & Icons -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Subtle neutral architectural studio backdrop -->
+    <div class="studio-backdrop" aria-hidden="true"></div>
+
+    <!-- Main View Switcher -->
+    <main class="views-container">
+      <!-- View 1: Máy tính -->
+      <section class="view view-calc is-active" id="viewCalc" aria-label="Máy tính">
+        <header class="top-bar">
+          <div class="brand-group">
+            <img class="brand-logo" src="icons/icon-192.png" width="28" height="28" alt="" aria-hidden="true">
+            <span class="brand-title">YunzyCalc</span>
+          </div>
+          <button
+            type="button"
+            class="glass-icon-btn theme-btn"
+            id="themeToggleBtn"
+            aria-label="Đổi chế độ giao diện"
+            title="Chế độ hiển thị"
+          >
+            <span class="theme-icon" id="themeIcon" aria-hidden="true"></span>
+            <span class="theme-label" id="themeLabel">Hệ thống</span>
+          </button>
+        </header>
+
+        <div class="calc-stage">
+          <!-- Display Panel -->
+          <div class="display-card" id="displayCard">
+            <div class="expression-row" id="expressionDisplay" aria-live="off"></div>
+            <button
+              type="button"
+              class="result-readout"
+              id="resultDisplay"
+              aria-label="Kết quả hiện tại, chạm để sao chép"
+              title="Chạm để sao chép"
+            >0</button>
+            <div class="preview-row" id="previewDisplay" aria-live="polite"></div>
+          </div>
+
+          <!-- 5x4 Keypad -->
+          <div class="keypad" id="keypad" role="group" aria-label="Bàn phím máy tính">
+            <!-- Row 1 -->
+            <button type="button" class="key key-util" data-action="clear" id="clearKey" aria-label="Xóa">AC</button>
+            <button type="button" class="key key-util" data-action="backspace" aria-label="Xóa lùi">
+              <svg class="key-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 6H9.2a2 2 0 0 0-1.5.68L3 12l4.7 5.32A2 2 0 0 0 9.2 18H21a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 21 6Z"/>
+                <path d="m16.5 9.5-5 5"/>
+                <path d="m11.5 9.5 5 5"/>
+              </svg>
+            </button>
+            <button type="button" class="key key-util" data-action="percent" aria-label="Phần trăm">%</button>
+            <button type="button" class="key key-op" data-op="÷" aria-label="Chia">÷</button>
+
+            <!-- Row 2 -->
+            <button type="button" class="key key-num" data-digit="7">7</button>
+            <button type="button" class="key key-num" data-digit="8">8</button>
+            <button type="button" class="key key-num" data-digit="9">9</button>
+            <button type="button" class="key key-op" data-op="×" aria-label="Nhân">×</button>
+
+            <!-- Row 3 -->
+            <button type="button" class="key key-num" data-digit="4">4</button>
+            <button type="button" class="key key-num" data-digit="5">5</button>
+            <button type="button" class="key key-num" data-digit="6">6</button>
+            <button type="button" class="key key-op" data-op="−" aria-label="Trừ">−</button>
+
+            <!-- Row 4 -->
+            <button type="button" class="key key-num" data-digit="1">1</button>
+            <button type="button" class="key key-num" data-digit="2">2</button>
+            <button type="button" class="key key-num" data-digit="3">3</button>
+            <button type="button" class="key key-op" data-op="+" aria-label="Cộng">+</button>
+
+            <!-- Row 5 -->
+            <button type="button" class="key key-num" data-action="sign" aria-label="Đổi dấu">±</button>
+            <button type="button" class="key key-num" data-digit="0">0</button>
+            <button type="button" class="key key-num" data-action="decimal" aria-label="Dấu thập phân">.</button>
+            <button type="button" class="key key-eq" data-action="evaluate" aria-label="Bằng">=</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 2: Lịch sử -->
+      <section class="view view-history" id="viewHistory" aria-label="Lịch sử phép tính" hidden>
+        <header class="top-bar history-header">
+          <div class="history-title-group">
+            <h1 class="history-title">Lịch sử</h1>
+            <p class="history-subtitle" id="historySubtitle">0 phép tính · Lưu trên máy</p>
+          </div>
+          <button
+            type="button"
+            class="glass-pill-btn danger-pill"
+            id="clearAllHistoryBtn"
+            hidden
+          >
+            Xóa tất cả
+          </button>
+        </header>
+
+        <div class="history-search-wrap" id="historySearchWrap" hidden>
+          <div class="history-search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m20 20-3.5-3.5"/>
+            </svg>
+            <input
+              type="search"
+              id="historySearchInput"
+              class="history-search-input"
+              placeholder="Tìm phép tính hoặc kết quả..."
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+            >
+            <button
+              type="button"
+              id="clearSearchBtn"
+              class="search-clear-btn"
+              aria-label="Xóa tìm kiếm"
+              hidden
+            >×</button>
+          </div>
+        </div>
+
+        <div class="history-scroll" id="historyScroll">
+          <div class="history-list" id="historyList"></div>
+
+          <div class="history-empty" id="historyEmpty">
+            <div class="empty-glass-orb" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <polyline points="12 7 12 12 15.5 14"/>
+              </svg>
+            </div>
+            <p class="empty-title" id="emptyTitle">Chưa có lịch sử phép tính</p>
+            <p class="empty-desc" id="emptyDesc">Các phép tính sau khi nhấn = sẽ tự động lưu ngoại tuyến ngay trên thiết bị này.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Apple-style Liquid Glass Bottom Taskbar (2 buttons) -->
+    <nav class="floating-dock-wrap" aria-label="Thanh điều hướng chính">
+      <div class="floating-dock" role="tablist">
+        <div class="dock-indicator" id="dockIndicator" aria-hidden="true"></div>
+        <button
+          type="button"
+          role="tab"
+          class="dock-tab is-active"
+          id="tabCalc"
+          data-tab="calc"
+          aria-selected="true"
+          aria-controls="viewCalc"
+        >
+          <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4.5" y="3" width="15" height="18" rx="3.5"/>
+            <line x1="8" y1="7.5" x2="16" y2="7.5"/>
+            <circle cx="8.5" cy="12" r="0.8" fill="currentColor"/>
+            <circle cx="12" cy="12" r="0.8" fill="currentColor"/>
+            <circle cx="15.5" cy="12" r="0.8" fill="currentColor"/>
+            <circle cx="8.5" cy="15.8" r="0.8" fill="currentColor"/>
+            <circle cx="12" cy="15.8" r="0.8" fill="currentColor"/>
+            <circle cx="15.5" cy="15.8" r="0.8" fill="currentColor"/>
+          </svg>
+          <span class="dock-label">Máy tính</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          class="dock-tab"
+          id="tabHistory"
+          data-tab="history"
+          aria-selected="false"
+          aria-controls="viewHistory"
+        >
+          <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/>
+            <polyline points="3.5 4.5 3.5 8.5 7.5 8.5"/>
+            <polyline points="12 7.5 12 12 15 13.8"/>
+          </svg>
+          <span class="dock-label">Lịch sử</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Custom Liquid Glass Confirm Modal -->
+    <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+      <div class="modal-glass-sheet">
+        <h2 class="modal-title" id="modalTitle">Xóa toàn bộ lịch sử?</h2>
+        <p class="modal-desc">Tất cả phép tính đã lưu trên máy sẽ bị xóa vĩnh viễn và không thể hoàn tác.</p>
+        <div class="modal-actions">
+          <button type="button" class="modal-btn modal-btn-cancel" id="modalCancelBtn">Hủy</button>
+          <button type="button" class="modal-btn modal-btn-danger" id="modalConfirmBtn">Xóa hết</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Liquid Glass Toast -->
+    <div class="glass-toast" id="glassToast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

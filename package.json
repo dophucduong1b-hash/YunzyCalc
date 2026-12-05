@@ -1,0 +1,30 @@
+{
+  "name": "yunzy-calc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "YunzyCalc - Máy tính cá nhân lưu lịch sử ngoại tuyến với giao diện Liquid Glass (Android APK & iOS PWA)",
+  "main": "www/index.html",
+  "scripts": {
+    "icons": "node scripts/generate-icons.js",
+    "sync:pwa": "node scripts/sync-pwa.js",
+    "test": "node scripts/test-engine.js",
+    "cap:sync": "npx cap sync android"
+  },
+  "keywords": [
+    "calculator",
+    "liquid-glass",
+    "offline",
+    "pwa",
+    "capacitor",
+    "android",
+    "ios"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

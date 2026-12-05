@@ -1,0 +1,10 @@
+{
+  "appId": "com.yunzy.calc",
+  "appName": "YunzyCalc",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}
